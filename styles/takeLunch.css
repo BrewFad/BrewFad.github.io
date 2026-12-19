@@ -110,10 +110,7 @@ section > .dishes {
   margin-bottom: 5px;
 }
 
-
-
 .order input,
-.order select,
 .order textarea,
 .order button {
   font-family: Arial, Helvetica, sans-serif;
@@ -126,7 +123,6 @@ section > .dishes {
 .order input[type="email"],
 .order input[type="tel"],
 .order input[type="time"],
-.order select,
 .order textarea {
   display: block;
   width: 250px;

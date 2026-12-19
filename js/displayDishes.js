@@ -34,7 +34,8 @@ function displayDishes() {
     dishes.sort((a, b) => a.name.localeCompare(b.name));
 
     dishes.forEach((dish) => {
-        const container = document.querySelector('.dishes[data-category="' + dish.category + '"]');
+        const selector = '.dishes[data-category="' + dish.category + '"]';
+        const container = document.querySelector(selector);
         container.append(createDishCard(dish));
     });
 }
