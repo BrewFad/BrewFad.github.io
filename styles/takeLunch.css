@@ -77,7 +77,6 @@ section > .dishes {
   background-color: grey;
 }
 
-/* Форма заказа */
 .order {
   margin-top: 30px;
 }
@@ -166,7 +165,6 @@ section > .dishes {
   padding: 4px 8px;
 }
 
-/* чекбокс и радиокнопки — слева от своей подписи */
 .order input[type="checkbox"],
 .order input[type="radio"] {
   float: left;
@@ -203,6 +201,107 @@ section > .dishes {
   cursor: pointer;
 }
 
+.combos h2 {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.combo-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px 16px;
+}
+
+.combo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.combo-dish {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.combo-dish img {
+  width: 50px;
+  height: 50px;
+}
+
+.combo-dish img:hover {
+  transform: translateY(-8px) scale(1.2);
+}
+
+.combo-dish p {
+  font-size: 12pt;
+}
+
+.combo-dish .combo-note {
+  font-size: 10pt;
+  font-style: italic;
+}
+
+.notification {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+
+  width: 400px;
+  max-width: 90%;
+  min-height: 180px;
+  padding: 24px 52px;
+  border: 1px solid black;
+  background-color: white;
+  text-align: center;
+}
+
+.notification p {
+  font-size: 16px;
+}
+
+.notification button {
+  padding: 8px 24px;
+  border: 1px solid black;
+  border-radius: 10px;
+  background-color: white;
+  color: black;
+  font-size: 16px;
+  font-weight: normal;
+  cursor: pointer;
+}
+
+.notification button:hover {
+  background-color: black;
+  color: white;
+}
+
+@media (max-width: 1150px) {
+  .combo-list {
+    column-gap: 8px;
+  }
+
+  .combo {
+    column-gap: 6px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .combo-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 @media (max-width: 800px) {
   section > .dishes {
     grid-template-columns: repeat(2, 1fr);
@@ -219,6 +318,10 @@ section > .dishes {
 }
 
 @media (max-width: 600px) {
+  .combo-list {
+    grid-template-columns: 1fr;
+  }
+
   section > h2 {
     text-align: center;
   }
