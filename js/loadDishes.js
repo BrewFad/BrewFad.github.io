@@ -21,10 +21,4 @@ async function loadDishes() {
             dish.category = "main";
         }
     });
-
-    categories.forEach((category) => {
-        displayDishes(category, null);
-    });
 }
-
-loadDishes();

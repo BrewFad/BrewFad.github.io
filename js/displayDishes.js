@@ -1,6 +1,6 @@
 const categories = ["soup", "main", "salad", "drink", "dessert"];
 
-function createDishCard(dish) {
+function createDishCard(dish, buttonText) {
     const card = document.createElement("div");
     card.classList.add("dish");
     card.dataset.dish = dish.keyword;
@@ -19,13 +19,9 @@ function createDishCard(dish) {
     count.textContent = dish.count;
 
     const button = document.createElement("button");
-    button.textContent = "Добавить";
+    button.textContent = buttonText;
 
     card.append(img, price, name, count, button);
-
-    card.addEventListener("click", () => {
-        selectDish(card.dataset.dish);
-    });
 
     return card;
 }
@@ -38,7 +34,15 @@ function displayDishes(category, kind) {
     dishes.forEach((dish) => {
         const isKind = kind === null || dish.kind === kind;
         if (dish.category === category && isKind) {
-            container.append(createDishCard(dish));
+            const card = createDishCard(dish, "Добавить");
+
+            card.addEventListener("click", () => {
+                selectDish(card.dataset.dish);
+            });
+
+            container.append(card);
         }
     });
+
+    markSelected();
 }
