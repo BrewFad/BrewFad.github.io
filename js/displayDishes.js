@@ -6,7 +6,7 @@ function createDishCard(dish) {
     card.dataset.dish = dish.keyword;
 
     const img = document.createElement("img");
-    img.src = "../images/" + dish.image;
+    img.src = dish.image;
     img.alt = dish.name;
 
     const price = document.createElement("p");
@@ -42,9 +42,3 @@ function displayDishes(category, kind) {
         }
     });
 }
-
-dishes.sort((a, b) => a.name.localeCompare(b.name));
-
-categories.forEach((category) => {
-    displayDishes(category, null);
-});
