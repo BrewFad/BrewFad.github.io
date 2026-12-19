@@ -286,6 +286,47 @@ section > .dishes {
   color: white;
 }
 
+.dish.selected {
+  border: 2px solid tomato;
+}
+
+.order-panel {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+
+  padding: 16px 0;
+  background-color: rgba(255, 255, 255, 0.9);
+}
+
+.order-panel[hidden] {
+  display: none;
+}
+
+.order-panel p {
+  font-size: 20px;
+}
+
+.order-panel-link {
+  padding: 10px 30px;
+  border-radius: 10px;
+  background-color: #f1eee9;
+}
+
+.order-panel-link.disabled {
+  opacity: 0.4;
+}
+
+.composition-empty a {
+  text-decoration: underline;
+}
+
 @media (max-width: 1150px) {
   .combo-list {
     column-gap: 8px;

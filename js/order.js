@@ -1,51 +1,34 @@
-const selectedDishes = {
-    soup: null,
-    main: null,
-    salad: null,
-    drink: null,
-    dessert: null
-};
+function markSelected() {
+    document.querySelectorAll(".dish").forEach((card) => {
+        let isSelected = false;
 
-const emptyText = {
-    soup: "Блюдо не выбрано",
-    main: "Блюдо не выбрано",
-    salad: "Блюдо не выбрано",
-    drink: "Напиток не выбран",
-    dessert: "Блюдо не выбрано"
-};
+        categories.forEach((category) => {
+            const dish = selectedDishes[category];
 
-function updateOrder() {
-    let hasSelected = false;
+            if (dish && dish.keyword === card.dataset.dish) {
+                isSelected = true;
+            }
+        });
 
-    categories.forEach((category) => {
-        if (selectedDishes[category] !== null) {
-            hasSelected = true;
-        }
+        card.classList.toggle("selected", isSelected);
     });
+}
 
-    document.querySelector(".order-empty").hidden = hasSelected;
+function updatePanel() {
+    const total = getTotal();
 
-    let total = 0;
+    document.querySelector(".order-panel").hidden = total === 0;
+    document.querySelector(".order-panel-price").textContent = "Итого: " + total + "₽";
 
-    categories.forEach((category) => {
-        const block = document.querySelector('.order-category[data-category="' + category + '"]');
-        const dish = selectedDishes[category];
+    const link = document.querySelector(".order-panel-link");
 
-        block.hidden = !hasSelected;
-
-        if (dish) {
-            block.querySelector(".order-dish").textContent = dish.name + " " + dish.price + "₽";
-            block.querySelector('input[type="hidden"]').value = dish.keyword;
-            total += dish.price;
-        } else {
-            block.querySelector(".order-dish").textContent = emptyText[category];
-            block.querySelector('input[type="hidden"]').value = "";
-        }
-    });
-
-    const totalBlock = document.querySelector(".order-total");
-    totalBlock.hidden = !hasSelected;
-    totalBlock.querySelector(".order-total-price").textContent = total + "₽";
+    if (getMessage() === null) {
+        link.href = "order.html";
+        link.classList.remove("disabled");
+    } else {
+        link.removeAttribute("href");
+        link.classList.add("disabled");
+    }
 }
 
 function selectDish(keyword) {
@@ -55,15 +38,26 @@ function selectDish(keyword) {
         }
     });
 
-    updateOrder();
+    saveOrder();
+    markSelected();
+    updatePanel();
 }
 
-document.querySelector(".order form").addEventListener("reset", () => {
+async function showMenu() {
+    await loadDishes();
+    loadOrder();
+
     categories.forEach((category) => {
-        selectedDishes[category] = null;
+        displayDishes(category, null);
     });
 
-    updateOrder();
+    updatePanel();
+}
+
+window.addEventListener("pageshow", (event) => {
+    if (event.persisted) {
+        location.reload();
+    }
 });
 
-updateOrder();
+showMenu();

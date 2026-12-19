@@ -44,12 +44,3 @@ function showNotification(message) {
     notification.append(text, button);
     document.body.append(notification);
 }
-
-document.querySelector(".order form").addEventListener("submit", (event) => {
-    const message = getMessage();
-
-    if (message !== null) {
-        event.preventDefault();
-        showNotification(message);
-    }
-});
