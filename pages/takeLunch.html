@@ -31,83 +31,17 @@
 	<main>
 		<section>
 			<h2>Выберите суп</h2>
-			<div class="dishes">
-				<div class="dish">
-					<img src="../images/dishes/gazpacho.jpg" alt="Гаспачо">
-					<p>195₽</p>
-					<p>Гаспачо</p>
-					<p>350г</p>
-					<button>Добавить</button>
-				</div>
-				<div class="dish">
-					<img src="../images/dishes/mushroom-soup.jpg" alt="Грибной суп-пюре">
-					<p>185₽</p>
-					<p>Грибной суп-пюре</p>
-					<p>330г</p>
-					<button>Добавить</button>
-				</div>
-				<div class="dish">
-					<img src="../images/dishes/norwegian-soup.jpeg" alt="Норвежский суп">
-					<p>270₽</p>
-					<p>Норвежский суп</p>
-					<p>330г</p>
-					<button>Добавить</button>
-				</div>
-			</div>
+			<div class="dishes" data-category="soup"></div>
 		</section>
 
 		<section>
 			<h2>Выберите главное блюдо</h2>
-			<div class="dishes">
-				<div class="dish">
-					<img src="../images/dishes/fried-potato.jpg" alt="Жареная картошка с грибами">
-					<p>150₽</p>
-					<p>Жареная картошка с грибами</p>
-					<p>250г</p>
-					<button>Добавить</button>
-				</div>
-				<div class="dish">
-					<img src="../images/dishes/lasagna.jpg" alt="Лазанья">
-					<p>385₽</p>
-					<p>Лазанья</p>
-					<p>310г</p>
-					<button>Добавить</button>
-				</div>
-				<div class="dish">
-					<img src="../images/dishes/cutlets.jpg" alt="Котлеты из курицы с картофельным пюре">
-					<p>225₽</p>
-					<p>Котлеты из курицы с картофельным пюре</p>
-					<p>280г</p>
-					<button>Добавить</button>
-				</div>
-			</div>
+			<div class="dishes" data-category="main"></div>
 		</section>
 
 		<section>
 			<h2>Выберите напиток</h2>
-			<div class="dishes">
-				<div class="dish">
-					<img src="../images/dishes/orange-juice.jpg" alt="Апельсиновый сок">
-					<p>120₽</p>
-					<p>Апельсиновый сок</p>
-					<p>300мл</p>
-					<button>Добавить</button>
-				</div>
-				<div class="dish">
-					<img src="../images/dishes/apple-juice.jpg" alt="Яблочный сок">
-					<p>90₽</p>
-					<p>Яблочный сок</p>
-					<p>300мл</p>
-					<button>Добавить</button>
-				</div>
-				<div class="dish">
-					<img src="../images/dishes/carrot-juice.jpg" alt="Морковный сок">
-					<p>110₽</p>
-					<p>Морковный сок</p>
-					<p>300мл</p>
-					<button>Добавить</button>
-				</div>
-			</div>
+			<div class="dishes" data-category="drink"></div>
 		</section>
 		<section class="order">
 			<h2>Сделать заказ</h2>
@@ -115,29 +49,30 @@
 				<div class="form-block">
 					<h3>Ваш заказ</h3>
 
-					<label for="soup">Суп</label>
-					<select id="soup" name="soup" required>
-						<option value="">-- Выберите суп --</option>
-						<option value="gazpacho">Гаспачо</option>
-						<option value="mushroom-soup">Грибной суп-пюре</option>
-						<option value="norwegian-soup">Норвежский суп</option>
-					</select>
+					<p class="order-empty">Ничего не выбрано</p>
 
-					<label for="main-dish">Главное блюдо</label>
-					<select id="main-dish" name="main_dish" required>
-						<option value="">-- Выберите главное блюдо --</option>
-						<option value="fried-potato">Жареная картошка с грибами</option>
-						<option value="lasagna">Лазанья</option>
-						<option value="cutlets">Котлеты из курицы с картофельным пюре</option>
-					</select>
+					<div class="order-category" data-category="soup" hidden>
+						<p class="order-title">Суп</p>
+						<p class="order-dish">Блюдо не выбрано</p>
+						<input type="hidden" name="soup" value="">
+					</div>
 
-					<label for="drink">Напиток</label>
-					<select id="drink" name="drink" required>
-						<option value="">-- Выберите напиток --</option>
-						<option value="orange-juice">Апельсиновый сок</option>
-						<option value="apple-juice">Яблочный сок</option>
-						<option value="carrot-juice">Морковный сок</option>
-					</select>
+					<div class="order-category" data-category="main" hidden>
+						<p class="order-title">Главное блюдо</p>
+						<p class="order-dish">Блюдо не выбрано</p>
+						<input type="hidden" name="main_dish" value="">
+					</div>
+
+					<div class="order-category" data-category="drink" hidden>
+						<p class="order-title">Напиток</p>
+						<p class="order-dish">Напиток не выбран</p>
+						<input type="hidden" name="drink" value="">
+					</div>
+
+					<div class="order-total" hidden>
+						<p class="order-title">Стоимость заказа</p>
+						<p class="order-total-price">0₽</p>
+					</div>
 
 					<label for="comment">Комментарии к заказу</label>
 					<textarea id="comment" name="comment"></textarea>
@@ -180,5 +115,9 @@
 	</main>
 
 	<footer id="footer"><P>Позвонить нам +7-000-000-00-00</P></footer>
+
+	<script src="../js/dishes.js"></script>
+	<script src="../js/displayDishes.js"></script>
+	<script src="../js/order.js"></script>
 </body>
 </html>

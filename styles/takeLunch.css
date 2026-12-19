@@ -87,6 +87,24 @@ section > .dishes {
   line-height: normal;
 }
 
+.order .order-empty,
+.order .order-category {
+  margin-bottom: 22px;
+}
+
+.order .order-empty,
+.order .order-title {
+  font-weight: bold;
+}
+
+.order .order-total {
+  margin-bottom: 36px;
+}
+
+.order .order-total-price {
+  font-size: 20px;
+}
+
 .order label {
   display: block;
   margin-bottom: 5px;
