@@ -31,17 +31,51 @@
 	<main>
 		<section>
 			<h2>Выберите суп</h2>
+			<div class="filters" data-category="soup">
+				<button type="button" class="filter" data-kind="fish">рыбный</button>
+				<button type="button" class="filter" data-kind="meat">мясной</button>
+				<button type="button" class="filter" data-kind="veg">вегетарианский</button>
+			</div>
 			<div class="dishes" data-category="soup"></div>
 		</section>
 
 		<section>
 			<h2>Выберите главное блюдо</h2>
+			<div class="filters" data-category="main">
+				<button type="button" class="filter" data-kind="fish">рыбное</button>
+				<button type="button" class="filter" data-kind="meat">мясное</button>
+				<button type="button" class="filter" data-kind="veg">вегетарианское</button>
+			</div>
 			<div class="dishes" data-category="main"></div>
 		</section>
 
 		<section>
+			<h2>Выберите салат или стартер</h2>
+			<div class="filters" data-category="salad">
+				<button type="button" class="filter" data-kind="fish">рыбный</button>
+				<button type="button" class="filter" data-kind="meat">мясной</button>
+				<button type="button" class="filter" data-kind="veg">вегетарианский</button>
+			</div>
+			<div class="dishes" data-category="salad"></div>
+		</section>
+
+		<section>
 			<h2>Выберите напиток</h2>
+			<div class="filters" data-category="drink">
+				<button type="button" class="filter" data-kind="cold">холодный</button>
+				<button type="button" class="filter" data-kind="hot">горячий</button>
+			</div>
 			<div class="dishes" data-category="drink"></div>
+		</section>
+
+		<section>
+			<h2>Выберите десерт</h2>
+			<div class="filters" data-category="dessert">
+				<button type="button" class="filter" data-kind="small">маленькая порция</button>
+				<button type="button" class="filter" data-kind="medium">средняя порция</button>
+				<button type="button" class="filter" data-kind="large">большая порция</button>
+			</div>
+			<div class="dishes" data-category="dessert"></div>
 		</section>
 		<section class="order">
 			<h2>Сделать заказ</h2>
@@ -63,10 +97,22 @@
 						<input type="hidden" name="main_dish" value="">
 					</div>
 
+					<div class="order-category" data-category="salad" hidden>
+						<p class="order-title">Салат/стартер</p>
+						<p class="order-dish">Блюдо не выбрано</p>
+						<input type="hidden" name="salad" value="">
+					</div>
+
 					<div class="order-category" data-category="drink" hidden>
 						<p class="order-title">Напиток</p>
 						<p class="order-dish">Напиток не выбран</p>
 						<input type="hidden" name="drink" value="">
+					</div>
+
+					<div class="order-category" data-category="dessert" hidden>
+						<p class="order-title">Десерт</p>
+						<p class="order-dish">Блюдо не выбрано</p>
+						<input type="hidden" name="dessert" value="">
 					</div>
 
 					<div class="order-total" hidden>
@@ -118,6 +164,7 @@
 
 	<script src="../js/dishes.js"></script>
 	<script src="../js/displayDishes.js"></script>
+	<script src="../js/filters.js"></script>
 	<script src="../js/order.js"></script>
 </body>
 </html>

@@ -1,13 +1,17 @@
 const selectedDishes = {
     soup: null,
     main: null,
-    drink: null
+    salad: null,
+    drink: null,
+    dessert: null
 };
 
 const emptyText = {
     soup: "Блюдо не выбрано",
     main: "Блюдо не выбрано",
-    drink: "Напиток не выбран"
+    salad: "Блюдо не выбрано",
+    drink: "Напиток не выбран",
+    dessert: "Блюдо не выбрано"
 };
 
 function updateOrder() {

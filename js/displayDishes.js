@@ -1,4 +1,4 @@
-const categories = ["soup", "main", "drink"];
+const categories = ["soup", "main", "salad", "drink", "dessert"];
 
 function createDishCard(dish) {
     const card = document.createElement("div");
@@ -30,13 +30,19 @@ function createDishCard(dish) {
     return card;
 }
 
-function displayDishes() {
-    dishes.sort((a, b) => a.name.localeCompare(b.name));
+function displayDishes(category, kind) {
+    const container = document.querySelector('.dishes[data-category="' + category + '"]');
+    container.innerHTML = "";
 
     dishes.forEach((dish) => {
-        const container = document.querySelector('.dishes[data-category="' + dish.category + '"]');
-        container.append(createDishCard(dish));
+        if (dish.category === category && (kind === null || dish.kind === kind)) {
+            container.append(createDishCard(dish));
+        }
     });
 }
 
-displayDishes();
+dishes.sort((a, b) => a.name.localeCompare(b.name));
+
+categories.forEach((category) => {
+    displayDishes(category, null);
+});
