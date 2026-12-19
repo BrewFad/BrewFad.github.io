@@ -2,122 +2,122 @@
 <html lang="ru">
 
 <head>
-	<meta charset="UTF-8">
-	<title>Food Construct — Оформить заказ</title>
+    <meta charset="UTF-8">
+    <title>Food Construct — Оформить заказ</title>
 
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link
-		href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
-		rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
+        rel="stylesheet">
 
-	<link rel="stylesheet" href="../styles/css.css">
-	<link rel="stylesheet" href="../styles/takeLunch.css">
+    <link rel="stylesheet" href="../styles/css.css">
+    <link rel="stylesheet" href="../styles/takeLunch.css">
 </head>
 
 <body>
-	<header>
-		<h1>Food Construct</h1>
+    <header>
+        <h1>Food Construct</h1>
 
-		<nav>
-			<a href="../index.html">О нас</a>
-			<a href="takeLunch.html">Собрать ланч</a>
-			<a id="active">Оформить заказ</a>
-			<a href="orders.html">Заказы</a>
-			<a href="#footer">Контакты</a>
-		</nav>
-	</header>
+        <nav>
+            <a href="../index.html">О нас</a>
+            <a href="takeLunch.html">Собрать ланч</a>
+            <a id="active">Оформить заказ</a>
+            <a href="orders.html">Заказы</a>
+            <a href="#footer">Контакты</a>
+        </nav>
+    </header>
 
-	<main>
-		<section>
-			<h2>Состав заказа</h2>
-			<p class="composition-empty" hidden>Ничего не выбрано. Чтобы добавить блюда в заказ, перейдите на страницу <a href="takeLunch.html">Собрать ланч</a>.</p>
-			<div class="dishes order-dishes"></div>
-		</section>
+    <main>
+        <section>
+            <h2>Состав заказа</h2>
+            <p class="composition-empty" hidden>Ничего не выбрано. Чтобы добавить блюда в заказ, перейдите на страницу <a href="takeLunch.html">Собрать ланч</a>.</p>
+            <div class="dishes order-dishes"></div>
+        </section>
 
-		<section class="order">
-			<h2>Оформление заказа</h2>
-			<form>
-				<div class="form-block">
-					<h3>Ваш заказ</h3>
+        <section class="order">
+            <h2>Оформление заказа</h2>
+            <form>
+                <div class="form-block">
+                    <h3>Ваш заказ</h3>
 
-					<div class="order-category" data-category="soup">
-						<p class="order-title">Суп</p>
-						<p class="order-dish">Не выбран</p>
-					</div>
+                    <div class="order-category" data-category="soup">
+                        <p class="order-title">Суп</p>
+                        <p class="order-dish">Не выбран</p>
+                    </div>
 
-					<div class="order-category" data-category="main">
-						<p class="order-title">Главное блюдо</p>
-						<p class="order-dish">Не выбрано</p>
-					</div>
+                    <div class="order-category" data-category="main">
+                        <p class="order-title">Главное блюдо</p>
+                        <p class="order-dish">Не выбрано</p>
+                    </div>
 
-					<div class="order-category" data-category="salad">
-						<p class="order-title">Салат/стартер</p>
-						<p class="order-dish">Не выбран</p>
-					</div>
+                    <div class="order-category" data-category="salad">
+                        <p class="order-title">Салат/стартер</p>
+                        <p class="order-dish">Не выбран</p>
+                    </div>
 
-					<div class="order-category" data-category="drink">
-						<p class="order-title">Напиток</p>
-						<p class="order-dish">Не выбран</p>
-					</div>
+                    <div class="order-category" data-category="drink">
+                        <p class="order-title">Напиток</p>
+                        <p class="order-dish">Не выбран</p>
+                    </div>
 
-					<div class="order-category" data-category="dessert">
-						<p class="order-title">Десерт</p>
-						<p class="order-dish">Не выбран</p>
-					</div>
+                    <div class="order-category" data-category="dessert">
+                        <p class="order-title">Десерт</p>
+                        <p class="order-dish">Не выбран</p>
+                    </div>
 
-					<div class="order-total">
-						<p class="order-title">Стоимость заказа</p>
-						<p class="order-total-price">0₽</p>
-					</div>
+                    <div class="order-total">
+                        <p class="order-title">Стоимость заказа</p>
+                        <p class="order-total-price">0₽</p>
+                    </div>
 
-					<label for="comment">Комментарии к заказу</label>
-					<textarea id="comment" name="comment"></textarea>
-				</div>
+                    <label for="comment">Комментарии к заказу</label>
+                    <textarea id="comment" name="comment"></textarea>
+                </div>
 
-				<div class="form-block">
-					<h3>Ваши данные</h3>
+                <div class="form-block">
+                    <h3>Ваши данные</h3>
 
-					<label for="name">Имя</label>
-					<input type="text" id="name" name="full_name" required>
+                    <label for="name">Имя</label>
+                    <input type="text" id="name" name="full_name" required>
 
-					<label for="email">Email</label>
-					<input type="email" id="email" name="email" required>
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
 
-					<input type="checkbox" id="subscribe" name="subscribe" value="1" checked>
-					<label for="subscribe">Получать информацию о скидках и акциях</label>
+                    <input type="checkbox" id="subscribe" name="subscribe" value="1" checked>
+                    <label for="subscribe">Получать информацию о скидках и акциях</label>
 
-					<label for="phone">Номер телефона</label>
-					<input type="tel" id="phone" name="phone" required>
+                    <label for="phone">Номер телефона</label>
+                    <input type="tel" id="phone" name="phone" required>
 
-					<label for="address">Адрес доставки</label>
-					<input type="text" id="address" name="delivery_address" required>
-					<p class="hint">Доставка осуществляется только по Москве</p>
+                    <label for="address">Адрес доставки</label>
+                    <input type="text" id="address" name="delivery_address" required>
+                    <p class="hint">Доставка осуществляется только по Москве</p>
 
-					<p class="time-title">Время доставки:</p>
-					<input type="radio" id="delivery-asap" name="delivery_type" value="now" required>
-					<label for="delivery-asap">Как можно скорее</label>
-					<input type="radio" id="delivery-scheduled" name="delivery_type" value="by_time">
-					<label for="delivery-scheduled">К указанному времени</label>
+                    <p class="time-title">Время доставки:</p>
+                    <input type="radio" id="delivery-asap" name="delivery_type" value="now" required>
+                    <label for="delivery-asap">Как можно скорее</label>
+                    <input type="radio" id="delivery-scheduled" name="delivery_type" value="by_time">
+                    <label for="delivery-scheduled">К указанному времени</label>
 
-					<label for="delivery-time">Укажите время доставки</label>
-					<input type="time" id="delivery-time" name="delivery_time" min="07:00" max="23:00" step="300">
-					<p class="hint">Доступное время доставки с 7:00 до 23:00</p>
+                    <label for="delivery-time">Укажите время доставки</label>
+                    <input type="time" id="delivery-time" name="delivery_time" min="07:00" max="23:00" step="300">
+                    <p class="hint">Доступное время доставки с 7:00 до 23:00</p>
 
-					<button type="reset">Сбросить</button>
-					<button type="submit">Отправить</button>
-				</div>
-			</form>
-		</section>
-	</main>
+                    <button type="reset">Сбросить</button>
+                    <button type="submit">Отправить</button>
+                </div>
+            </form>
+        </section>
+    </main>
 
-	<footer id="footer"><P>Позвонить нам +7-000-000-00-00</P></footer>
+    <footer id="footer"><p>Позвонить нам +7-000-000-00-00</p></footer>
 
-	<script src="../js/displayDishes.js"></script>
-	<script src="../js/loadDishes.js"></script>
-	<script src="../js/storage.js"></script>
-	<script src="../js/checkOrder.js"></script>
-	<script src="../js/checkout.js"></script>
+    <script src="../js/displayDishes.js"></script>
+    <script src="../js/loadDishes.js"></script>
+    <script src="../js/storage.js"></script>
+    <script src="../js/checkOrder.js"></script>
+    <script src="../js/checkout.js"></script>
 </body>
 </html>

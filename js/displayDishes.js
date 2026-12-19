@@ -27,11 +27,13 @@ function createDishCard(dish, buttonText) {
 }
 
 function displayDishes(category, kind) {
-    const container = document.querySelector('.dishes[data-category="' + category + '"]');
+    const selector = '.dishes[data-category="' + category + '"]';
+    const container = document.querySelector(selector);
     container.innerHTML = "";
 
     dishes.forEach((dish) => {
-        if (dish.category === category && (kind === null || dish.kind === kind)) {
+        const isKind = kind === null || dish.kind === kind;
+        if (dish.category === category && isKind) {
             const card = createDishCard(dish, "Добавить");
 
             card.addEventListener("click", () => {

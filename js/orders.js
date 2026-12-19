@@ -31,7 +31,11 @@ function getOrderDishes(order) {
     dishFields.forEach((item) => {
         dishes.forEach((dish) => {
             if (dish.id === order[item.field]) {
-                result.push({ title: item.title, name: dish.name, price: dish.price });
+                result.push({
+                    title: item.title,
+                    name: dish.name,
+                    price: dish.price
+                });
             }
         });
     });
@@ -51,7 +55,10 @@ function getPrice(order) {
 
 function formatDate(value) {
     const date = new Date(value + "Z");
-    const time = date.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
+    const time = date.toLocaleTimeString("ru-RU", {
+        hour: "2-digit",
+        minute: "2-digit"
+    });
 
     return date.toLocaleDateString("ru-RU") + " " + time;
 }
@@ -62,6 +69,57 @@ function getDeliveryTime(order) {
     }
 
     return "Как можно скорее (с 7:00 до 23:00)";
+}
+
+function fillComposition(modal, order) {
+    const container = modal.querySelector(".composition");
+    container.innerHTML = "";
+
+    getOrderDishes(order).forEach((dish) => {
+        const title = document.createElement("span");
+        title.textContent = dish.title;
+
+        const name = document.createElement("span");
+        name.textContent = dish.name + " (" + dish.price + "₽)";
+
+        container.append(title, name);
+    });
+
+    const total = modal.querySelector(".total");
+    total.textContent = "Стоимость: " + getPrice(order) + "₽";
+    modal.querySelector(".created").textContent = formatDate(order.created_at);
+}
+
+function openView(order) {
+    viewModal.querySelectorAll("[data-field]").forEach((element) => {
+        element.textContent = order[element.dataset.field];
+    });
+
+    const time = viewModal.querySelector(".delivery-time");
+    time.textContent = getDeliveryTime(order);
+    fillComposition(viewModal, order);
+    viewModal.showModal();
+}
+
+function openEdit(order) {
+    currentOrder = order;
+
+    editForm.full_name.value = order.full_name;
+    editForm.delivery_address.value = order.delivery_address;
+    editForm.delivery_type.value = order.delivery_type;
+    const time = order.delivery_time || "";
+    editForm.delivery_time.value = time.slice(0, 5);
+    editForm.phone.value = order.phone;
+    editForm.email.value = order.email;
+    editForm.comment.value = order.comment || "";
+
+    fillComposition(editModal, order);
+    editModal.showModal();
+}
+
+function openDelete(order) {
+    currentOrder = order;
+    deleteModal.showModal();
 }
 
 function createCell(text) {
@@ -111,54 +169,6 @@ function renderOrders() {
 
         body.append(row);
     });
-}
-
-function fillComposition(modal, order) {
-    const container = modal.querySelector(".composition");
-    container.innerHTML = "";
-
-    getOrderDishes(order).forEach((dish) => {
-        const title = document.createElement("span");
-        title.textContent = dish.title;
-
-        const name = document.createElement("span");
-        name.textContent = dish.name + " (" + dish.price + "₽)";
-
-        container.append(title, name);
-    });
-
-    modal.querySelector(".total").textContent = "Стоимость: " + getPrice(order) + "₽";
-    modal.querySelector(".created").textContent = formatDate(order.created_at);
-}
-
-function openView(order) {
-    viewModal.querySelectorAll("[data-field]").forEach((element) => {
-        element.textContent = order[element.dataset.field];
-    });
-
-    viewModal.querySelector(".delivery-time").textContent = getDeliveryTime(order);
-    fillComposition(viewModal, order);
-    viewModal.showModal();
-}
-
-function openEdit(order) {
-    currentOrder = order;
-
-    editForm.full_name.value = order.full_name;
-    editForm.delivery_address.value = order.delivery_address;
-    editForm.delivery_type.value = order.delivery_type;
-    editForm.delivery_time.value = order.delivery_time ? order.delivery_time.slice(0, 5) : "";
-    editForm.phone.value = order.phone;
-    editForm.email.value = order.email;
-    editForm.comment.value = order.comment || "";
-
-    fillComposition(editModal, order);
-    editModal.showModal();
-}
-
-function openDelete(order) {
-    currentOrder = order;
-    deleteModal.showModal();
 }
 
 async function loadOrders() {
