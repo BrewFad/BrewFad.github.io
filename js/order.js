@@ -28,17 +28,19 @@ function updateOrder() {
     let total = 0;
 
     categories.forEach((category) => {
-        const block = document.querySelector('.order-category[data-category="' + category + '"]');
+        const selector = '.order-category[data-category="' + category + '"]';
+        const block = document.querySelector(selector);
+        const line = block.querySelector(".order-dish");
         const dish = selectedDishes[category];
 
         block.hidden = !hasSelected;
 
         if (dish) {
-            block.querySelector(".order-dish").textContent = dish.name + " " + dish.price + "₽";
+            line.textContent = dish.name + " " + dish.price + "₽";
             block.querySelector('input[type="hidden"]').value = dish.keyword;
             total += dish.price;
         } else {
-            block.querySelector(".order-dish").textContent = emptyText[category];
+            line.textContent = emptyText[category];
             block.querySelector('input[type="hidden"]').value = "";
         }
     });
