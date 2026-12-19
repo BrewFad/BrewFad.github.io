@@ -3,7 +3,7 @@
   padding: 0;
   box-sizing: border-box;
   line-height: 1.5;
-  font-family:'Courier New', Courier, monospace;
+  font-family: 'Roboto', sans-serif;
   font-size: 18px;
   font-weight:bold;
 }
@@ -22,6 +22,7 @@ p, li, td{
 
 td, th {
   padding: 4px 8px;
+  border: 1px solid black;
 }
 
 div, header, main{
@@ -39,6 +40,7 @@ footer{
 
 img { 
   width: 500px;
+  height: auto;
 }
 table{
   padding: 16px;
