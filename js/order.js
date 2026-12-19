@@ -18,7 +18,8 @@ function updatePanel() {
     const total = getTotal();
 
     document.querySelector(".order-panel").hidden = total === 0;
-    document.querySelector(".order-panel-price").textContent = "Итого: " + total + "₽";
+    const price = document.querySelector(".order-panel-price");
+    price.textContent = "Итого: " + total + "₽";
 
     const link = document.querySelector(".order-panel-link");
 

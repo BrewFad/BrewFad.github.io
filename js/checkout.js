@@ -20,30 +20,28 @@ function renderOrder() {
 
     categories.forEach((category) => {
         const dish = selectedDishes[category];
-        const block = document.querySelector('.order-category[data-category="' + category + '"]');
+        const selector = '.order-category[data-category="' + category + '"]';
+        const line = document.querySelector(selector + " .order-dish");
 
         if (dish) {
             const card = createDishCard(dish, "Удалить");
 
             card.querySelector("button").addEventListener("click", () => {
-                removeDish(category);
+                selectedDishes[category] = null;
+                saveOrder();
+                renderOrder();
             });
 
             container.append(card);
-            block.querySelector(".order-dish").textContent = dish.name + " " + dish.price + "₽";
+            line.textContent = dish.name + " " + dish.price + "₽";
         } else {
-            block.querySelector(".order-dish").textContent = emptyText[category];
+            line.textContent = emptyText[category];
         }
     });
 
-    document.querySelector(".composition-empty").hidden = container.children.length > 0;
+    const empty = document.querySelector(".composition-empty");
+    empty.hidden = container.children.length > 0;
     document.querySelector(".order-total-price").textContent = getTotal() + "₽";
-}
-
-function removeDish(category) {
-    selectedDishes[category] = null;
-    saveOrder();
-    renderOrder();
 }
 
 async function sendOrder(form) {
